@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* ===== Landing page robot mascot ===== */
+.rp-robot-float {
+  animation: rp-float 6s ease-in-out infinite;
+}
+.rp-robot-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rp-shadow 6s ease-in-out infinite;
+}
+.rp-robot-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rp-pulse 3s ease-in-out infinite;
+}
+.rp-robot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rp-blink 5.5s ease-in-out infinite;
+}
+.rp-robot-hand-l,
+.rp-robot-hand-r {
+  animation: rp-hand 6s ease-in-out infinite;
+}
+.rp-robot-hand-r {
+  animation-delay: -1.5s;
+}
+@keyframes rp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes rp-shadow {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(0.82); opacity: 0.28; }
+}
+@keyframes rp-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes rp-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+@keyframes rp-hand {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-robot-float, .rp-robot-shadow, .rp-robot-pulse, .rp-robot-eyes,
+  .rp-robot-hand-l, .rp-robot-hand-r { animation: none; }
+}
